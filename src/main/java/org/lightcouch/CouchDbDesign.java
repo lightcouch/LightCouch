@@ -134,7 +134,7 @@ public class CouchDbDesign {
 	 */
 	public DesignDocument getFromDb(String id, String rev) {
 		assertNotEmpty(id, "id");
-		assertNotEmpty(id, "rev");
+		assertNotEmpty(rev, "rev");
 		final URI uri = buildUri(dbc.getDBUri()).path(id).query("rev", rev).build();
 		return dbc.get(uri, DesignDocument.class);
 	}

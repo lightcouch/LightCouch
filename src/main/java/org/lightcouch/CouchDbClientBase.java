@@ -214,7 +214,7 @@ public abstract class CouchDbClientBase {
 	public <T> T find(Class<T> classType, String id, String rev) {
 		assertNotEmpty(classType, "Class");
 		assertNotEmpty(id, "id");
-		assertNotEmpty(id, "rev");
+		assertNotEmpty(rev, "rev");
 		final URI uri = buildUri(getDBUri()).pathEncoded(id).query("rev", rev).build();
 		return get(uri, classType);
 	}
